@@ -169,6 +169,10 @@ func (r *serviceResource) decodeSettings(ctx context.Context, raw map[string]jso
 				if json.Unmarshal(value, &text) != nil {
 					return types.Object{}, fmt.Errorf("DSM %s setting has the wrong type", name)
 				}
+				if text == "" {
+					values[name] = types.Int64Null()
+					break
+				}
 				var err error
 				v, err = strconv.ParseInt(text, 10, 64)
 				if err != nil {
