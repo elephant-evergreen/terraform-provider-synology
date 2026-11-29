@@ -14,6 +14,7 @@ import (
 
 	"github.com/elephant-evergreen/terraform-provider-synology/internal/dsm"
 	"github.com/hashicorp/terraform-plugin-framework/providerserver"
+	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
@@ -115,5 +116,18 @@ func TestLiveServicesReadOnly(t *testing.T) {
 			t.Fatal(err)
 		}
 		t.Logf("Verified typed readback: %s", r.definition.name)
+	}
+}
+
+func TestDecodeSettingsTreatsEmptyIntegerAsUnset(t *testing.T) {
+	r := &serviceResource{definition: serviceDefinition{name: "example", fields: map[string]serviceField{
+		"port": {"portnum", types.Int64Type, ""},
+	}}}
+	got, err := r.decodeSettings(context.Background(), map[string]json.RawMessage{"portnum": json.RawMessage(`""`)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !got.Attributes()["port"].IsNull() {
+		t.Fatalf("port = %v, want null", got.Attributes()["port"])
 	}
 }
