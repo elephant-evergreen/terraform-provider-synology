@@ -124,7 +124,7 @@ func (c *Client) CreateShareVerified(ctx context.Context, s Share) error {
 		return &ShareCheckError{Err: err}
 	}
 	var reply MutationReply
-	if err := c.Call(ctx, "SYNO.Core.Share", 1, "create", shareMutationArgs("create", s), &reply); err != nil {
+	if err := c.Call(ctx, "SYNO.Core.Share", 1, "create", shareMutationArgs(s), &reply); err != nil {
 		return err
 	}
 	if reply.Failed() || reply.TaskID != "" || (reply.Finish != nil && !*reply.Finish) {
@@ -135,12 +135,12 @@ func (c *Client) CreateShareVerified(ctx context.Context, s Share) error {
 
 var ErrShareIdentityChanged = errors.New("shared-folder identity changed before or during the mutation")
 
-func shareMutationArgs(method string, s Share) url.Values {
+func shareMutationArgs(s Share) url.Values {
 	info := map[string]any{"name": s.Name, "desc": s.Description, "hidden": s.Hidden, "enable_recycle_bin": s.RecycleBin, "recycle_bin_admin_only": s.RecycleBinAdminOnly}
 	if s.HideUnreadable != nil {
 		info["hide_unreadable"] = *s.HideUnreadable
 	}
-	if method == "create" {
+	if s.Volume != "" {
 		info["vol_path"] = s.Volume
 	}
 	return url.Values{"name": {s.Name}, "shareinfo": {JSON(info)}}
@@ -150,7 +150,7 @@ func (c *Client) WriteShare(ctx context.Context, method string, s Share) error {
 	if method != "create" && method != "set" {
 		return errors.New("unsupported shared-folder mutation")
 	}
-	return c.Mutate(ctx, "SYNO.Core.Share", 1, method, shareMutationArgs(method, s))
+	return c.Mutate(ctx, "SYNO.Core.Share", 1, method, shareMutationArgs(s))
 }
 
 func (c *Client) UpdateShareVerified(ctx context.Context, name, expectedUUID string, s Share) (Share, error) {
@@ -164,7 +164,7 @@ func (c *Client) UpdateShareVerified(ctx context.Context, name, expectedUUID str
 		return Share{}, ErrShareIdentityChanged
 	}
 	var reply MutationReply
-	if err := c.Call(ctx, "SYNO.Core.Share", 1, "set", shareMutationArgs("set", s), &reply); err != nil {
+	if err := c.Call(ctx, "SYNO.Core.Share", 1, "set", shareMutationArgs(s), &reply); err != nil {
 		return Share{}, err
 	}
 	if reply.Failed() || reply.TaskID != "" || (reply.Finish != nil && !*reply.Finish) {
