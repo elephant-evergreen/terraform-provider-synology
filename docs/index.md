@@ -31,7 +31,7 @@ terraform {
   required_providers {
     synology = {
       source  = "elephant-evergreen/synology"
-      version = "~> 0.4.2"
+      version = "~> 0.5.0"
     }
   }
 }
