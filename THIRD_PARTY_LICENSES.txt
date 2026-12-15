@@ -1579,11 +1579,11 @@ Exhibit B - “Incompatible With Secondary Licenses” Notice
 
 
 ========================================================================
-github.com/hashicorp/terraform-plugin-log v0.10.0
+github.com/hashicorp/terraform-plugin-log v0.11.0
 MPL-2.0
-https://github.com/hashicorp/terraform-plugin-log/blob/v0.10.0/LICENSE
+https://github.com/hashicorp/terraform-plugin-log/blob/v0.11.0/LICENSE
 
-Copyright (c) 2021 HashiCorp, Inc.
+Copyright IBM Corp. 2021, 2026
 
 Mozilla Public License, version 2.0
 
