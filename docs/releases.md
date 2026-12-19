@@ -6,7 +6,9 @@ Users find changes and upgrade instructions in [GitHub Releases](https://github.
 
 Maintain the latest release. Ship verified fixes and improvements from `main` as soon as they are ready. We do not routinely backport fixes to older versions.
 
-Prefer compatible defaults and automatic state upgrades. When a breaking change is necessary, release it once the documented migration preserves existing objects and settings and produces the expected plan. Do not wait for unrelated changes.
+Prioritize security and usability over backward compatibility. Explain the benefit of each breaking change and give the user’s AI agent enough detail to prepare the migration and identify steps that require approval. Prefer automatic state upgrades. Release once the documented migration preserves existing objects and settings and produces the expected plan.
+
+Design upgrades to keep services running. For HCL or state migrations alone, expect no device changes. Stop on unexpected writes, replacements or restarts. A plan cannot prove continuity. On an authorized test device, monitor an active file share session, read and write a disposable test file, and verify access permissions and management connectivity before, during and after migration. Report unverified continuity explicitly. If interruption is possible, document the affected services, recovery path and checks for restored service. Require operator approval and a maintenance window before proceeding.
 
 ## Choose the version
 
