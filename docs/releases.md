@@ -4,7 +4,7 @@ Users find changes and upgrade instructions in [GitHub Releases](https://github.
 
 ## Decide when to release
 
-Maintain the latest release. Ship verified fixes and improvements from `main` as soon as they are ready. We do not routinely backport fixes to older versions.
+Maintain the latest release. Ship verified fixes and improvements from `main` as soon as they are ready. We do not backport fixes to older versions.
 
 Prioritize security and usability over backward compatibility. Explain the benefit of each breaking change and give the user’s AI agent enough detail to prepare the migration and identify steps that require approval. Prefer automatic state upgrades. Release once the documented migration preserves existing objects and settings and produces the expected plan.
 
