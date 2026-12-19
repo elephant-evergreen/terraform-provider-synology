@@ -238,3 +238,37 @@ func TestLoginReportsBlockedSource(t *testing.T) {
 		t.Fatalf("error = %v, want a blocked-source diagnostic", err)
 	}
 }
+
+func TestAuthVersionNegotiation(t *testing.T) {
+	for _, tc := range []struct{ low, high, want int }{
+		{1, 6, 6}, {1, 7, 7}, {7, 8, 7}, {1, 5, 0}, {8, 9, 0},
+	} {
+		t.Run(fmt.Sprintf("%d-%d", tc.low, tc.high), func(t *testing.T) {
+			var calls atomic.Int32
+			client, _ := testClient(t, func(w http.ResponseWriter, r *http.Request) {
+				calls.Add(1)
+				if tc.want == 0 || r.FormValue("version") != fmt.Sprint(tc.want) {
+					t.Errorf("unexpected %s version %q", r.FormValue("method"), r.FormValue("version"))
+				}
+				fmt.Fprint(w, `{"success":true,"data":{"sid":"fixture"}}`)
+			})
+			client.apis = map[string]Capability{"SYNO.API.Auth": {Path: "entry.cgi", Min: tc.low, Max: tc.high}}
+			err := client.login(t.Context())
+			if tc.want == 0 {
+				if err == nil || calls.Load() != 0 {
+					t.Fatal("unsupported version range must fail before login")
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := client.Close(t.Context()); err != nil {
+				t.Fatal(err)
+			}
+			if calls.Load() != 2 {
+				t.Fatal("expected login and logout")
+			}
+		})
+	}
+}
