@@ -131,10 +131,14 @@ func (c *Client) Connect(ctx context.Context) error {
 	return c.login(ctx)
 }
 
+func (c *Client) authVersion() int {
+	return min(7, c.apis["SYNO.API.Auth"].Max)
+}
+
 func (c *Client) login(ctx context.Context) error {
 	cap, ok := c.apis["SYNO.API.Auth"]
-	if !ok || cap.Min > 6 || cap.Max < 6 {
-		return errors.New("DSM does not advertise the required authentication API version 6")
+	if !ok || cap.Min > c.authVersion() || cap.Max < 6 {
+		return errors.New("DSM does not advertise a supported authentication API version (6 or 7)")
 	}
 	var auth struct {
 		SID   string `json:"sid"`
@@ -144,7 +148,7 @@ func (c *Client) login(ctx context.Context) error {
 	if c.otp != "" {
 		args.Set("otp_code", c.otp)
 	}
-	if err := c.request(ctx, cap.Path, "SYNO.API.Auth", 6, "login", args, &auth, false); err != nil {
+	if err := c.request(ctx, cap.Path, "SYNO.API.Auth", c.authVersion(), "login", args, &auth, false); err != nil {
 		var apiErr *APIError
 		if errors.As(err, &apiErr) && (apiErr.Code == 499 || apiErr.Code == 407) {
 			return fmt.Errorf("DSM rejected the login (%d): the source IP may be blocked or the account may have reached its session limit; unblock the IP or sign out stale sessions in DSM, then retry", apiErr.Code)
@@ -199,7 +203,7 @@ func (c *Client) Call(ctx context.Context, api string, version int, method strin
 }
 
 func (c *Client) Close(ctx context.Context) error {
-	return c.Call(ctx, "SYNO.API.Auth", 6, "logout", url.Values{"session": {"Terraform"}}, nil)
+	return c.Call(ctx, "SYNO.API.Auth", c.authVersion(), "logout", url.Values{"session": {"Terraform"}}, nil)
 }
 
 func (c *Client) request(ctx context.Context, path, api string, version int, method string, args url.Values, result any, authenticated bool) error {
