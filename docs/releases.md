@@ -4,9 +4,9 @@ Users find changes and upgrade instructions in [GitHub Releases](https://github.
 
 ## Decide when to release
 
-Merge verified changes as they are ready. Publish when users need a new feature, a fix, or an important clarification. Release a compatible fix promptly when it blocks real use or addresses a security issue. Combine routine fixes, internal maintenance, and documentation improvements into the next useful release.
+Maintain the latest release. Ship verified fixes and improvements from `main` as soon as they are ready. We do not routinely backport fixes to older versions.
 
-Before scheduling a breaking release, look for a compatible default, a deprecation period, or a state migration that preserves existing objects. Group related incompatible changes so users make one upgrade. Publish once the upgrade instructions and representative plans agree.
+Prefer compatible defaults and automatic state upgrades. When a breaking change is necessary, release it once the documented migration preserves existing objects and settings and produces the expected plan. Do not wait for unrelated changes.
 
 ## Choose the version
 
@@ -20,7 +20,7 @@ When a change simplifies an early interface, preserve NAS data, configuration, a
 
 ## Write the release notes
 
-Add `release-notes/<tag>.md` in English to the release PR. Write for someone deciding whether to upgrade.
+Add `release-notes/<tag>.md` in English to the release PR. Write steps a user or an agent can follow. For migrations, show how to find affected configurations, include before-and-after HCL where relevant, and specify any state moves. Stop before applying if the plan differs from the documented result.
 
 - Start with **Breaking changes** when existing users must act or can encounter incompatible behavior. For each change, identify the resource or setting, affected versions and configurations, what changed, and the action to take before applying. Link to a versioned upgrade guide for multi-step changes. Include a pre-upgrade plan, what to back up, the expected post-upgrade plan, and how to recover. State if an older provider cannot read upgraded state.
 - Start with **Upgrade notes** for other releases. State whether existing users need to change HCL or state. For a first release, tell readers how to adopt existing objects or settings.
