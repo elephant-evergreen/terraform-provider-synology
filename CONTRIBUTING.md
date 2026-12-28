@@ -1,6 +1,6 @@
 # Contributing
 
-Use the pinned tools from mise.toml and run mise run check. Keep public documentation and diagnostics in English, examples synthetic, and all credentials and device exports outside Git.
+Use the pinned tools from mise.toml and run `mise run check` while developing. Run `mise run check:finish` before opening a pull request. Keep public documentation and diagnostics in English, examples synthetic, and all credentials and device exports outside Git.
 
 ## Public information
 
