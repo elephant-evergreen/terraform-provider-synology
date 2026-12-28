@@ -27,6 +27,8 @@ mise install
 mise run check
 ```
 
+The daily check covers formatting, module verification, vet, and tests. Run `mise run check:finish` before pushing or publishing for race tests, builds, generated documentation, licenses, and vulnerability checks.
+
 Tests use local HTTPS fixtures with synthetic data. Ordinary CI has no NAS credentials. See [contributing](CONTRIBUTING.md), [design](docs/design.md) and [release procedure](docs/releases.md).
 
 ## License
