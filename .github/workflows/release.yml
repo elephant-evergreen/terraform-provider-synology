@@ -22,8 +22,8 @@ jobs:
       - run: bin/release check-tag "$GITHUB_REF_NAME"
       - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c
         with:
-          version: 2026.12.15
-      - run: mise run check
+          version: 2026.12.20
+      - run: mise run check:finish
       - name: Import release signing key
         id: signing
         uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd
